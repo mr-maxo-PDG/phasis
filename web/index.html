@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phasis WebGPU — Sparse Brick KernelProgram Viewer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #03050a;
+      --panel: rgba(8, 12, 22, 0.84);
+      --border: rgba(90, 145, 200, 0.22);
+      --text: #dce8f5;
+      --muted: #829bb5;
+      --accent: #0ac7ff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .panel {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      width: 292px;
+      padding: 12px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .panel h1 {
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 7px 0;
+    }
+    label { color: var(--muted); }
+    select, button {
+      background: #0c1424;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    input[type="range"] { width: 132px; accent-color: var(--accent); }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    .actions { display: flex; gap: 6px; margin-top: 10px; }
+    .actions button { flex: 1; }
+    .hint {
+      margin-top: 8px;
+      color: #6b8199;
+      font-size: 10.5px;
+    }
+    .status {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      word-break: break-word;
+    }
+    details.cart {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    details.cart summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+    textarea#cartText {
+      width: 100%;
+      height: 112px;
+      margin-top: 6px;
+      padding: 6px;
+      background: #060a14;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font: 10.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+  <aside class="panel">
+    <h1>Phasis WebGPU</h1>
+    <div class="row">
+      <label for="preset">Regime</label>
+      <select id="preset">
+        <option value="activator_inhibitor" selected>activator_inhibitor</option>
+        <option value="anisotropic_viscoplastic">anisotropic_viscoplastic</option>
+        <option value="excitable_wave">excitable_wave</option>
+        <option value="glider_shell">glider_shell</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="zoom">Octave Zoom <span id="zoomVal">0.00</span></label>
+      <input id="zoom" type="range" min="0" max="2" step="0.01" value="0" />
+    </div>
+    <div class="row">
+      <label for="iso">Iso <span id="isoVal">0.42</span></label>
+      <input id="iso" type="range" min="0.22" max="0.80" step="0.01" value="0.42" />
+    </div>
+    <div class="row">
+      <label for="wireframe">Wireframe (W)</label>
+      <input id="wireframe" type="checkbox" />
+    </div>
+    <div class="actions">
+      <button id="toggleRun" type="button">Pause</button>
+      <button id="reseed" type="button">Reseed</button>
+    </div>
+    <details class="cart">
+      <summary>Cartridge (V3)</summary>
+      <textarea id="cartText" spellcheck="false" placeholder="Paste PHASIS_CARTRIDGE_V3 text here..."></textarea>
+      <div class="actions">
+        <button id="loadCart" type="button">Load V3</button>
+        <button id="copyCart" type="button">Copy Current V3</button>
+      </div>
+    </details>
+    <div class="hint">Drag: orbit | Shift+Drag or IJKL: pan | Scroll: zoom | W: grid</div>
+    <div id="status" class="status">Initializing WebGPU...</div>
+  </aside>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

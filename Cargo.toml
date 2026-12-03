@@ -1,0 +1,22 @@
+[package]
+name = "phasis"
+version = "0.9.0"
+edition = "2024"
+rust-version = "1.85"
+repository = "https://github.com/mr-maxo-PDG/phasis"
+readme = "README.md"
+authors = ["Maxwell Pliskin // Petri Dish Games"]
+license = "Apache-2.0"
+description = "Field renormalization engine: sparse 3D multiscale field simulation with exact integer conservation and verified coarse-graining."
+keywords = ["simulation", "substrate", "renormalization", "emergence", "physics"]
+categories = ["simulation", "science"]
+
+[dependencies]
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
